@@ -48,6 +48,8 @@ Later:
 
 Log (date, move, learned):
 
+- 2026-11-28 — Skill-library maintenance. [validated: repository] Extended answer-engine measurement and added prompt panels, crawl checks, accuracy checks, citation sources, pages, gap ranking, coding-agent docs, and mailbox setup. [assumption] These improve founder decisions; no customer result was measured.
+
 - 2026-11-08 — Skill-library maintenance requested by founder. [validated: repository] Added seven specialist workflows, 22 bounded tactic cards, source audit, and deeper launch/loop/outreach references. [assumption] These improve GTM decisions.
 
 - 2026-11-08 — Outreach workflow maintenance. [validated: repository] Added outreach operations and reply triage, evidence/review checks, persistent account holds, and reported-outcome tracking. [assumption] Founder effectiveness improves; no commercial comparison run.

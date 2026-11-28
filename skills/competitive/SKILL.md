@@ -43,3 +43,5 @@ Each rival has dated, sourced facts. Our lead sentence is untouched.
 ## Refuse
 
 Do not produce a 2x2. Do not say we should “own the whitespace.” If you cannot find a price, write “unknown.”
+
+Answer-engine share of voice and names that showed up in answers are `aeo`. Do not open it unless the founder asked.

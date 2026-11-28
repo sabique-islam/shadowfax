@@ -40,3 +40,5 @@ Lead sentence and refuse-to-say list are written. No channel pick, no posts.
 ## Refuse
 
 Do not write a brand manifesto. Do not draft the tweet that uses the sentence. That is `posts`. Do not pick Reddit vs email. That is `distribution`.
+
+A description that has to match across the site and the review profiles, or an answer that merges the company with another, is `aeo-accuracy`. Do not open it unless the founder named it.

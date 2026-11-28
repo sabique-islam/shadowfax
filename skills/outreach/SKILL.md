@@ -33,7 +33,7 @@ generic-scan must exit 0. Then apply `skills/write`. If scan fails, rewrite. Do 
 6. Map material prospect and product claims to exact sources before review. Record freshness and account context; do not infer budget, authority, lost revenue, or urgent need from a job title or a missing widget.
 7. Draft the batch the founder asked for. Do not spray identical copy.
 
-If the founder needs persistent batch tracking, recommend `outreach-ops`; supplied replies belong in `reply-triage`. Do not run another specialist during this drafting turn.
+If the founder needs persistent batch tracking, recommend `outreach-ops`; supplied replies belong in `reply-triage`. Authors of pages an answer engine keeps citing are listed by `aeo-sources` first. Do not open that skill unless the founder named it. Do not run another specialist during this drafting turn.
 
 ## Output
 
