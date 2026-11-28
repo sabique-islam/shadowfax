@@ -22,7 +22,7 @@ node skills/shadowfax/scripts/pick.js --message '<founder message>'
 4. Substantive strategy deliverables go through `skills/review` before presenting.
 5. Do not run a second specialist unless the founder named it.
 
-The picker recognizes concrete mechanisms such as free tools, referrals, partnerships, waitlists, brand replies, lifecycle email, growth hacks, outreach operations, prospect reply triage, social listening, and lead magnets. These still require state and a suitable channel. If two named intents could apply, trust the script. Finding 15 people who already complained beats writing a post.
+The picker recognizes concrete mechanisms such as free tools, referrals, partnerships, waitlists, brand replies, lifecycle email, growth hacks, outreach operations, prospect reply triage, social listening, lead magnets, answer-engine prompts, crawl checks, citation sources, answer pages, answer gaps, coding-agent docs, and a founder's own mailbox. These still require state and a suitable channel, except the mailbox connection itself. If two named intents could apply, trust the script. Finding 15 people who already complained beats writing a post.
 
 ## Done
 
@@ -36,7 +36,7 @@ An explicit request to audit or edit this pack is skill authoring, not a founder
 
 Do not produce an ICP, a tweet pack, a launch checklist, and a sales script in one turn. Say which skill you are not opening.
 
-Do not open `posts`, `content`, `content-audit`, or `aeo` because those folders exist. Open them when the picker says so.
+Do not open `posts`, `content`, `content-audit`, `aeo`, or the other answer-engine skills because those folders exist. Open the one the picker names.
 
 ## After the specialist
 

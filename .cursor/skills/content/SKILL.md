@@ -76,3 +76,5 @@ One long-form draft, gated, linted, sourced from real work. Cannibalization did 
 ## Refuse
 
 A content calendar. A thread that belongs in `posts`. A recap of every merge this week. Publishing. A second post that splits an existing query.
+
+A page whose job is a buyer prompt, an honest comparison, or a benchmark an answer engine is quoting belongs to `aeo-pages`. Do not open it unless the founder named it.

@@ -43,3 +43,5 @@ Broken step is named from their numbers, or the missing measure is named. No ext
 ## Refuse
 
 A dashboard redesign. Vanity charts. "Let's scale acquisition" when activation is the hole.
+
+A referrer from an answer engine is a click. A citation is `aeo`. Keep the two counts on separate lines. Do not open `aeo` unless the founder named it.

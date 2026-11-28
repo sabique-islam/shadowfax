@@ -29,7 +29,7 @@ Execute them. Do not reimplement them in prose. `run-state-check` and `evidence-
 From the plugin root:
 
 - Router first: `node skills/shadowfax/scripts/pick.js --message '<founder message>'` then `node scripts/run-state-check.js <skill>`
-- Pickable via message (not slash-only): `prospecting`, `experimentation`, `content-audit`, `aeo`, `onboarding`, `roadmap`, `pricing`, `customer-support`, `inbound`, `growth-hacks`, `free-tools`, `referrals`, `partnerships`, `waitlist`, `brand-replies`, `lifecycle-email`, `outreach-ops`, `reply-triage`, `social-listening`, `lead-magnets`
+- Pickable via message (not slash-only): `prospecting`, `experimentation`, `content-audit`, `aeo`, `aeo-prompts`, `aeo-crawl`, `aeo-accuracy`, `aeo-sources`, `aeo-pages`, `aeo-gaps`, `agent-readiness`, `mailbox`, `onboarding`, `roadmap`, `pricing`, `customer-support`, `inbound`, `growth-hacks`, `free-tools`, `referrals`, `partnerships`, `waitlist`, `brand-replies`, `lifecycle-email`, `outreach-ops`, `reply-triage`, `social-listening`, `lead-magnets`
 - Find skills, after each quote: `bash scripts/evidence-log.sh <source> <quote> <url>`
 - Outbound drafts: `node skills/write/scripts/lint.js analyze <file-or-stdin>` then apply `skills/write`
 - Strategy deliverables: `node skills/review/scripts/check.js <file>` then apply `skills/review`
@@ -139,6 +139,14 @@ Open the matching `skills/<name>/SKILL.md`. Bodies stay in those files.
 **Learn**
 
 - `analytics` — acquisition, activation, retention, DREAM
-- `aeo` — crawl / cite / click for answer engines
+- `aeo` — score answer-engine runs: mention, citation, recommendation, share of voice
+- `aeo-prompts` — buyer-language prompt panel; branded prompts stay out of the discovery score
+- `aeo-crawl` — robots.txt, logs, and no-JavaScript content for answer-engine crawlers
+- `aeo-accuracy` — branded answers against a product-truth file
+- `aeo-sources` — cited domains, roundups, and correction lists
+- `aeo-pages` — question, comparison, benchmark, and citation-gap pages
+- `aeo-gaps` — rank the gaps that cost pipeline, then rerun the same prompts
+- `agent-readiness` — whether coding agents can install and use the product from the docs
+- `mailbox` — connect the founder's mailbox; send only after an explicit approval of that draft
 - `campaign-review` — why this campaign failed or worked
 - `iteration` — write the next bet into run-state

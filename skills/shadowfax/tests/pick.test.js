@@ -151,6 +151,27 @@ for (const message of ['research social listening', 'design a lead magnet']) {
   cases.push({ flags: full({ icp: false, evidence: false }), message, skill: 'market-research' });
 }
 
+const routed = [
+  ['connect my gmail', 'mailbox'],
+  ['imap setup for fastmail', 'mailbox'],
+  ['what buyers actually ask chatgpt', 'aeo-prompts'],
+  ['check robots.txt for GPTBot', 'aeo-crawl'],
+  ['fact-check branded answers for a wrong price', 'aeo-accuracy'],
+  ['which domains dominate citations', 'aeo-sources'],
+  ['write honest competitor comparisons for answer engines', 'aeo-pages'],
+  ['prioritize the gaps costing us demos', 'aeo-gaps'],
+  ['share of voice against every competitor', 'aeo'],
+  ['claude code cannot install the sdk from the docs', 'agent-readiness'],
+];
+for (const [message, skill] of routed) {
+  if (skill === 'mailbox') {
+    cases.push({ flags: empty, message, skill });
+    continue;
+  }
+  cases.push({ flags: { ...empty, productTruth: true }, message, skill });
+  cases.push({ flags: empty, message, skill: 'ask' });
+}
+
 for (const c of cases) {
   const got = pick(c.flags, c.message);
   assert.strictEqual(got.skill, c.skill, JSON.stringify({ want: c.skill, got, message: c.message }));

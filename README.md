@@ -20,7 +20,7 @@ One command. Works in Cursor, Claude Code, Codex, and 70+ agents ([skills CLI](h
 npx skills add sabique-islam/shadowfax
 ```
 
-All 51 skills, no prompts, copy files (Cursor skips skill-folder symlinks):
+All 59 skills, no prompts, copy files (Cursor skips skill-folder symlinks):
 
 ```bash
 npx skills add sabique-islam/shadowfax --all --copy -y
@@ -150,7 +150,15 @@ The ledger runs locally with no network access or mailbox credentials. Email ver
 | `/inbound` | Call scripts, voicemail, follow-ups |
 | `/sales` | Discovery, objections, follow-ups |
 | `/analytics` | Acquisition, activation, retention |
-| `/aeo` | Crawl / cite / click for answer engines |
+| `/aeo` | Score answer-engine runs: mention, citation, recommendation, share of voice |
+| `/aeo-prompts` | Buyer-language prompt panel; branded prompts stay out of the discovery score |
+| `/aeo-crawl` | Robots.txt, logs, and no-JavaScript content for answer-engine crawlers |
+| `/aeo-accuracy` | Branded answers against a product-truth file |
+| `/aeo-sources` | Cited domains, roundups, and correction lists |
+| `/aeo-pages` | Question, comparison, benchmark, and citation-gap pages |
+| `/aeo-gaps` | Rank the gaps that cost pipeline, then rerun the same prompts |
+| `/agent-readiness` | Whether coding agents can install and use the product from the docs |
+| `/mailbox` | Connect the founder's mailbox; send only after an explicit approval of that draft |
 | `/campaign-review` | Why this campaign failed or worked |
 | `/iteration` | Write the next bet into run-state |
 

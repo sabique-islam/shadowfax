@@ -28,6 +28,15 @@ function intentFromMessage(message) {
   if (/\b(review (this|the)|stress.?test|is this (actually )?good|quality gate)\b/i.test(m)) return 'review';
   if (/\b(outreach (?:pipeline|operations|ops)|prospect ledger|sequencer (?:export|handoff)|pipeline readiness|outreach export|import prospect(?:s| records)?|track prospect(?:s| stages)?)\b/i.test(m)) return 'outreach-ops';
   if (/\b(prospect repl(?:y|ies)|sales inbox|inbox triage|reply triage|cold[ -]email objection|out[ -]of[ -]office (?:reply|response)|handle (?:this |these |the )?(?:sales |prospect )repl(?:y|ies))\b/i.test(m)) return 'reply-triage';
+  if (/\b(connect (?:my |our )?(?:gmail|outlook|mailbox|inbox)|mailbox (?:setup|connection|oauth)|(?:gmail|outlook|imap|smtp) (?:setup|oauth|mailbox)|\bimap\b|\bsmtp\b|app[- ]password|zoho mail|fastmail|icloud mail|yahoo mail)\b/i.test(m)) return 'mailbox';
+  if (/\b(coding agents?|claude code|agent-readable (?:docs|auth|setup)|install(?:ing)? (?:the |our )?sdk from (?:the )?docs|agents? keep copying|deprecated api|stale (?:code )?(?:snippets|examples)|agent install test)\b/i.test(m)) return 'agent-readiness';
+  if (/\b(prompt panel|unbranded prompts?|what (?:buyers|customers|people) (?:actually )?ask (?:chatgpt|claude|gemini|perplexity|ai)|buyer (?:language|questions) (?:vs|versus) (?:jargon|industry)|jargon vs)\b/i.test(m)) return 'aeo-prompts';
+  if (/\b(robots\.txt|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|perplexitybot|perplexity-user|google-extended|llms\.txt|without javascript|no-js|ai bot (?:logs|activity)|blocked crawlers?|ai crawlers?)\b/i.test(m)) return 'aeo-crawl';
+  if (/\b(wrong prices?|invented features?|made-up features?|fact-?check (?:branded|the ai|ai answers)|confused with another company|entity confusion|company description consistent)\b/i.test(m)) return 'aeo-accuracy';
+  if (/\b(cited (?:urls|domains|sources)|domains? dominat(?:e|es|ing)|why ai (?:trusts|cites)|roundup (?:authors?|articles?)|reddit threads? (?:appearing |in answers)|youtube videos? (?:appearing |in answers))\b/i.test(m)) return 'aeo-sources';
+  if (/\b(pages? (?:around|for) (?:actual |the )?buyer questions|honest competitor comparisons?|original benchmarks?|cited without recommend(?:ing|ed)|answer-engine pages?)\b/i.test(m)) return 'aeo-pages';
+  if (/\b(gaps costing|prioriti[sz]e (?:the )?gaps|answer-engine gaps)\b/i.test(m)) return 'aeo-gaps';
+  if (/\b(aeo|ai overviews?|answer engine|cited by (an )?ai|ai citations?|chatgpt citations?|claude citations?|share of voice|mentions?, citations?,? and (?:actual )?recommendations?)\b/i.test(m)) return 'aeo';
   if (/\b(social listening|keyword listening|social mentions|buying[ -]intent (?:posts|conversations)|post (?:likers|engagers)|competitor post engagers|who (?:liked|commented on) (?:my|our|the) (?:linkedin|x) post)\b/i.test(m)) return 'social-listening';
   if (/\b(lead magnets?|gated (?:guides?|resources?)|resource giveaways?|comment[ -]to[ -](?:get|receive)|downloadable (?:checklist|guide|template) for leads)\b/i.test(m)) return 'lead-magnets';
   // Specific mechanisms must precede generic pricing, competitor, launch, and outreach keywords.
@@ -57,9 +66,6 @@ function intentFromMessage(message) {
   if (/\b(show hn|product hunt|changelog launch|we are launching|launch week)\b/i.test(m)) return 'launch';
   if (/\b(what happened|the campaign failed|open rate|nobody replied|results from)\b/i.test(m)) return 'results';
   if (/\b(change the bet|kill positioning|next cycle|iterate the)\b/i.test(m)) return 'iteration';
-  if (/\b(aeo|ai overviews?|answer engine|cited by (an )?ai|ai citations?|chatgpt citations?|claude citations?)\b/i.test(m)) {
-    return 'aeo';
-  }
   if (
     /\b(blog audit|audit (the |our |existing )?blog|empty SEO|search console|\bGSC\b|content audit|SEO performance|rank(ing)? existing posts|surgical (SEO )?edits?|\bSEO\b for (the )?site)\b/i.test(
       m
@@ -98,6 +104,7 @@ function gateTactical(stateFlags, skill, intent) {
 function pick(stateFlags, message) {
   const intent = intentFromMessage(message);
   if (intent === 'youtube') return { skill: 'youtube', intent };
+  if (intent === 'mailbox') return { skill: 'mailbox', intent };
   if (intent === 'onboard') return { skill: 'onboarding', intent };
   if (intent === 'roadmap') return { skill: stateFlags.productTruth ? 'roadmap' : 'onboarding', intent };
   if (intent === 'review') return { skill: 'review', intent };
@@ -170,7 +177,18 @@ function pick(stateFlags, message) {
     return { skill: stateFlags.lastObservation ? 'iteration' : 'campaign-review', intent };
   }
   if (intent === 'analytics') return { skill: 'analytics', intent };
-  if (intent === 'aeo') return { skill: 'aeo', intent };
+  if (
+    intent === 'aeo' ||
+    intent === 'aeo-prompts' ||
+    intent === 'aeo-crawl' ||
+    intent === 'aeo-accuracy' ||
+    intent === 'aeo-sources' ||
+    intent === 'aeo-pages' ||
+    intent === 'aeo-gaps' ||
+    intent === 'agent-readiness'
+  ) {
+    return { skill: intent, intent };
+  }
   if (intent === 'content-audit') return { skill: 'content-audit', intent };
   if (intent === 'complaints') return { skill: 'find-complaints', intent };
   if (intent === 'video') return { skill: 'video-ideas', intent };
